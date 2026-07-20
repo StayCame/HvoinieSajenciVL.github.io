@@ -608,13 +608,14 @@
             }
         }
 
-        /* ===== ТЕЛЕФОНЫ (до 600px) ===== */
-        @media (max-width: 600px) {
+        /* ===== ТЕЛЕФОНЫ И ПЛАНШЕТЫ (до 768px) ===== */
+        @media (max-width: 768px) {
+
             /* Каталог — 1 колонка */
             .catalog {
-                grid-template-columns: 1fr;
-                gap: 20px;
-                padding: 20px;
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+                padding: 20px !important;
             }
 
             /* Карточки товаров — без фиксированной высоты */
@@ -811,6 +812,222 @@
                 font-size: 14px !important;
             }
         }
+
+        /* ===== УЛУЧШЕНИЯ ДЛЯ ОЧЕНЬ МАЛЕНЬКИХ ЭКРАНОВ (до 400px) ===== */
+        @media (max-width: 400px) {
+            .product .image-wrapper {
+                height: 180px !important;
+                min-height: 180px !important;
+                max-height: 180px !important;
+            }
+
+            .product {
+                min-height: 320px !important;
+            }
+
+            .banner-content h1 {
+                font-size: 22px !important;
+            }
+
+            .modal-main-img {
+                height: 200px !important;
+            }
+        }
+
+        /* Карточки товаров — без фиксированной высоты */
+        .product {
+            height: auto !important;
+            min-height: 380px !important;
+            max-height: none !important;
+            padding: 15px !important;
+        }
+
+        .product .image-wrapper {
+            height: 220px !important;
+            min-height: 220px !important;
+            max-height: 220px !important;
+        }
+
+        .product h3 {
+            font-size: 16px !important;
+            height: auto !important;
+            min-height: 36px !important;
+            max-height: none !important;
+        }
+
+        .product .price {
+            font-size: 16px !important;
+            height: auto !important;
+            min-height: 24px !important;
+            max-height: none !important;
+        }
+
+        /* Баннер */
+        .banner {
+            height: 200px !important;
+            min-height: 200px !important;
+        }
+
+        .banner-content h1 {
+            font-size: 28px !important;
+        }
+
+        .banner-content p {
+            font-size: 14px !important;
+        }
+
+        /* Меню */
+        .menu-btn {
+            font-size: 24px !important;
+            top: 12px !important;
+            left: 12px !important;
+            color: white !important;
+        }
+
+        /* Корзина */
+        .cart-icon {
+            font-size: 24px !important;
+            top: 12px !important;
+            right: 12px !important;
+            color: white !important;
+        }
+
+        .cart-count {
+            font-size: 10px !important;
+            padding: 1px 5px !important;
+            top: -6px !important;
+            right: -8px !important;
+        }
+
+        /* Фильтры */
+        .filters {
+            gap: 10px !important;
+            padding: 15px !important;
+        }
+
+        .filter-btn {
+            padding: 8px 14px !important;
+            font-size: 13px !important;
+        }
+
+        /* Боковое меню */
+        .side-menu {
+            width: 280px !important;
+            left: -280px !important;
+            padding: 40px 20px !important;
+        }
+
+        .side-menu.open {
+            left: 0 !important;
+        }
+
+        .side-menu nav a {
+            font-size: 18px !important;
+            margin: 15px 0 !important;
+        }
+
+        .side-menu .socials a {
+            font-size: 24px !important;
+        }
+
+        .side-menu .close-btn {
+            font-size: 22px !important;
+            top: 15px !important;
+            right: 15px !important;
+        }
+
+        /* Модальное окно */
+        .modal-content {
+            flex-direction: column !important;
+            padding: 20px !important;
+            max-width: 100% !important;
+            width: 95% !important;
+            margin: 10px !important;
+            max-height: 95vh !important;
+        }
+
+        .modal-image {
+            padding-right: 0 !important;
+            min-width: auto !important;
+            width: 100% !important;
+        }
+
+        .modal-main-img {
+            height: 250px !important;
+        }
+
+        .modal-thumbnails img {
+            width: 55px !important;
+            height: 55px !important;
+        }
+
+        .modal-info {
+            min-width: auto !important;
+            width: 100% !important;
+            padding-top: 15px !important;
+        }
+
+        .modal-info h2 {
+            font-size: 22px !important;
+        }
+
+        .modal-info .modal-price {
+            font-size: 20px !important;
+        }
+
+        .modal-info .modal-description {
+            font-size: 14px !important;
+        }
+
+        .modal-info .modal-specs li {
+            font-size: 13px !important;
+            padding: 6px 0 !important;
+            flex-wrap: wrap !important;
+            gap: 4px !important;
+        }
+
+        .modal-info .modal-specs li span:last-child {
+            text-align: left !important;
+            width: 100% !important;
+        }
+
+        .modal-add-btn {
+            font-size: 16px !important;
+            padding: 12px !important;
+        }
+
+        /* Корзина (сайдбар) */
+        .cart-sidebar {
+            width: 300px !important;
+            right: -300px !important;
+            padding: 15px !important;
+        }
+
+        .cart-sidebar.open {
+            right: 0 !important;
+        }
+
+        .cart-sidebar h3 {
+            font-size: 20px !important;
+        }
+
+        .cart-sidebar .close-cart {
+            font-size: 20px !important;
+            top: 10px !important;
+            right: 12px !important;
+        }
+
+        .cart-sidebar .checkout-btn {
+            font-size: 16px !important;
+            padding: 12px !important;
+        }
+
+        /* Подвал */
+        footer {
+            padding: 20px 15px !important;
+            font-size: 14px !important;
+        }
+        
 
         /* ===== УЛУЧШЕНИЯ ДЛЯ ОЧЕНЬ МАЛЕНЬКИХ ЭКРАНОВ (до 400px) ===== */
         @media (max-width: 400px) {
