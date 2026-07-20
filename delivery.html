@@ -393,19 +393,155 @@
             margin: 5px 0;
         }
 
+        /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+
+        /* --- Телефоны (до 600px) --- */
         @media (max-width: 600px) {
-            .delivery-card {
-                padding: 25px;
+            body {
+                font-size: 14px;
             }
 
-            .delivery-item {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
+            /* Меню */
+            .menu-btn {
+                font-size: 24px !important;
+                top: 12px !important;
+                left: 12px !important;
+                color: white !important;
+            }
+
+            /* Корзина */
+            .cart-icon {
+                font-size: 24px !important;
+                top: 12px !important;
+                right: 12px !important;
+                color: white !important;
+            }
+
+            .cart-count {
+                font-size: 10px !important;
+                padding: 1px 5px !important;
+                top: -6px !important;
+                right: -8px !important;
+            }
+
+            /* Боковое меню */
+            .side-menu {
+                width: 280px !important;
+                left: -280px !important;
+                padding: 40px 20px !important;
+            }
+
+            .side-menu.open {
+                left: 0 !important;
+            }
+
+            .side-menu nav a {
+                font-size: 18px !important;
+                margin: 15px 0 !important;
+            }
+
+            .side-menu .socials a {
+                font-size: 24px !important;
+            }
+
+            .side-menu .close-btn {
+                font-size: 22px !important;
+                top: 15px !important;
+                right: 15px !important;
+            }
+
+            /* Баннер */
+            .banner {
+                height: 200px !important;
+                min-height: 200px !important;
             }
 
             .banner-content h1 {
-                font-size: 30px;
+                font-size: 28px !important;
+            }
+
+            .banner-content p {
+                font-size: 14px !important;
+            }
+
+            /* Доставка */
+            .delivery-card {
+                padding: 20px !important;
+            }
+
+            .delivery-card h2 {
+                font-size: 24px !important;
+            }
+
+            .delivery-card .subtitle {
+                font-size: 14px !important;
+            }
+
+            .delivery-item {
+                flex-direction: column !important;
+                align-items: center !important;
+                text-align: center !important;
+                padding: 15px 0 !important;
+            }
+
+            .delivery-item .icon {
+                font-size: 32px !important;
+                min-width: auto !important;
+            }
+
+            .delivery-item .content h3 {
+                font-size: 16px !important;
+            }
+
+            .delivery-item .content p {
+                font-size: 14px !important;
+            }
+
+            /* Корзина (сайдбар) */
+            .cart-sidebar {
+                width: 300px !important;
+                right: -300px !important;
+                padding: 15px !important;
+            }
+
+            .cart-sidebar.open {
+                right: 0 !important;
+            }
+
+            .cart-sidebar h3 {
+                font-size: 20px !important;
+            }
+
+            .cart-sidebar .close-cart {
+                font-size: 20px !important;
+                top: 10px !important;
+                right: 12px !important;
+            }
+
+            .cart-sidebar .checkout-btn {
+                font-size: 16px !important;
+                padding: 12px !important;
+            }
+
+            /* Подвал */
+            footer {
+                padding: 20px 15px !important;
+                font-size: 14px !important;
+            }
+        }
+
+        /* --- Очень маленькие экраны (до 400px) --- */
+        @media (max-width: 400px) {
+            .banner-content h1 {
+                font-size: 22px !important;
+            }
+
+            .delivery-card h2 {
+                font-size: 20px !important;
+            }
+
+            .delivery-item .icon {
+                font-size: 28px !important;
             }
         }
     </style>
@@ -478,7 +614,7 @@
                 <div class="icon">🐟</div>
                 <div class="content">
                     <h3>Доставка карпов кои</h3>
-                    <p>Карпов кои доставляем <span class="highlight">только в пределах 50 км</span> нашим транспортом ,
+                    <p>Карпов кои доставляем <span class="highlight">только в пределах 50 км</span> нашим транспортом,
                         либо самовывоз с нашего питомника.</p>
                 </div>
             </div>

@@ -460,6 +460,18 @@
             background: #555;
         }
 
+        .social-links a.max {
+            background: #d400ff;
+        }
+
+        .social-links a.max:hover {
+            background: #8c00ff;
+        }
+
+        .social-links a.max i {
+            color: white;
+        }
+
         footer {
             background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(4px);
@@ -474,46 +486,179 @@
             margin: 5px 0;
         }
 
+        /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+
+        /* --- Телефоны (до 600px) --- */
         @media (max-width: 600px) {
-            .contacts-card {
-                padding: 25px;
-            }
-
-            .contact-item {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-            }
-
-            .banner-content h1 {
-                font-size: 30px;
-            }
-
-            .social-links {
-                justify-content: center;
-            }
-
-            .social-links a {
-                padding: 8px 16px;
+            body {
                 font-size: 14px;
             }
 
+            /* Меню */
+            .menu-btn {
+                font-size: 24px !important;
+                top: 12px !important;
+                left: 12px !important;
+                color: white !important;
+            }
+
+            /* Корзина */
+            .cart-icon {
+                font-size: 24px !important;
+                top: 12px !important;
+                right: 12px !important;
+                color: white !important;
+            }
+
+            .cart-count {
+                font-size: 10px !important;
+                padding: 1px 5px !important;
+                top: -6px !important;
+                right: -8px !important;
+            }
+
+            /* Боковое меню */
+            .side-menu {
+                width: 280px !important;
+                left: -280px !important;
+                padding: 40px 20px !important;
+            }
+
+            .side-menu.open {
+                left: 0 !important;
+            }
+
+            .side-menu nav a {
+                font-size: 18px !important;
+                margin: 15px 0 !important;
+            }
+
+            .side-menu .socials a {
+                font-size: 24px !important;
+            }
+
+            .side-menu .close-btn {
+                font-size: 22px !important;
+                top: 15px !important;
+                right: 15px !important;
+            }
+
+            /* Баннер */
+            .banner {
+                height: 200px !important;
+                min-height: 200px !important;
+            }
+
+            .banner-content h1 {
+                font-size: 28px !important;
+            }
+
+            .banner-content p {
+                font-size: 14px !important;
+            }
+
+            /* Контакты */
+            .contacts-card {
+                padding: 20px !important;
+            }
+
+            .contacts-card h2 {
+                font-size: 24px !important;
+            }
+
+            .contacts-card .subtitle {
+                font-size: 14px !important;
+            }
+
+            .contact-item {
+                flex-direction: column !important;
+                align-items: center !important;
+                text-align: center !important;
+                padding: 15px 0 !important;
+            }
+
+            .contact-item .icon {
+                font-size: 20px !important;
+                min-width: 30px !important;
+            }
+
+            .contact-item .content p {
+                font-size: 16px !important;
+            }
+
+            .contact-item .content h3 {
+                font-size: 14px !important;
+            }
+
+            .social-links {
+                justify-content: center !important;
+                gap: 12px !important;
+            }
+
+            .social-links a {
+                padding: 8px 14px !important;
+                font-size: 13px !important;
+                min-width: 120px;
+                justify-content: center;
+            }
+
+            .social-links a i {
+                font-size: 16px !important;
+            }
+
+            /* Карта */
             .map-container iframe {
-                height: 250px;
+                height: 200px !important;
+            }
+
+            /* Корзина (сайдбар) */
+            .cart-sidebar {
+                width: 300px !important;
+                right: -300px !important;
+                padding: 15px !important;
+            }
+
+            .cart-sidebar.open {
+                right: 0 !important;
+            }
+
+            .cart-sidebar h3 {
+                font-size: 20px !important;
+            }
+
+            .cart-sidebar .close-cart {
+                font-size: 20px !important;
+                top: 10px !important;
+                right: 12px !important;
+            }
+
+            .cart-sidebar .checkout-btn {
+                font-size: 16px !important;
+                padding: 12px !important;
+            }
+
+            /* Подвал */
+            footer {
+                padding: 20px 15px !important;
+                font-size: 14px !important;
             }
         }
 
-        .social-links a.max {
-            background: #d400ff;
-            /* Оранжевый — фирменный цвет MAX */
-        }
+        /* --- Очень маленькие экраны (до 400px) --- */
+        @media (max-width: 400px) {
+            .banner-content h1 {
+                font-size: 22px !important;
+            }
 
-        .social-links a.max:hover {
-            background: #8c00ff;
-        }
+            .social-links a {
+                min-width: 100px;
+                font-size: 12px !important;
+                padding: 6px 12px !important;
+            }
 
-        .social-links a.max i {
-            color: white;
+            .contacts-card h2 {
+                font-size: 20px !important;
+            }
         }
     </style>
 </head>
@@ -597,16 +742,15 @@
                                 class="fa-brands fa-telegram"></i> Telegram</a>
                         <a href="https://wa.me/79146665533" target="_blank" class="whatsapp"><i
                                 class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-                        <a href="https://max.ru/79146665533" target="_blank" class="max"><i
-                                class="fa-regular fa-max"></i> MAX</a>
+                        <a href="https://max.ru/ваш_логин" target="_blank" class="max"><i
+                                class="fa-solid fa-comment"></i> MAX</a>
                     </div>
                 </div>
             </div>
 
             <!-- Карта -->
             <div class="map-container">
-                <iframe src="https://yandex.ru/map-widget/v1/?ll=132.043144
-clipboard%2C43.385379&mode=search&oid=1885130574&ol=biz&z=18" allowfullscreen>
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=132.043144%2C43.385379&mode=search&oid=1885130574&ol=biz&z=18" allowfullscreen>
                 </iframe>
             </div>
         </div>

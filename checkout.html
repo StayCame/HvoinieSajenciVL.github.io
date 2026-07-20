@@ -209,31 +209,129 @@
       margin: 4px 0;
     }
 
-    /* ===== АДАПТИВ ===== */
+    /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+
+    /* --- Телефоны (до 600px) --- */
     @media (max-width: 600px) {
-      .header h1 {
-        font-size: 20px;
-      }
-      .header a {
+      body {
         font-size: 14px;
-        padding: 6px 12px;
       }
+
+      /* Шапка */
+      .header {
+        padding: 15px 20px !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+      }
+
+      .header h1 {
+        font-size: 20px !important;
+      }
+
+      .header a {
+        font-size: 14px !important;
+        padding: 6px 12px !important;
+      }
+
+      /* Карточка */
       .checkout-card {
-        padding: 20px;
+        padding: 20px !important;
       }
+
+      .checkout-card h2 {
+        font-size: 22px !important;
+      }
+
+      .checkout-card .subtitle {
+        font-size: 14px !important;
+      }
+
+      /* Корзина */
       .cart-item {
-        flex-wrap: wrap;
-        gap: 10px;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        padding: 10px 12px !important;
       }
-      .contact-btn {
-        width: 100%;
-        min-width: auto;
-        padding: 12px 20px;
-        font-size: 16px;
+
+      .cart-item img {
+        width: 50px !important;
+        height: 50px !important;
+        margin-right: 8px !important;
       }
+
+      .cart-item .info h4 {
+        font-size: 14px !important;
+      }
+
+      .cart-item .info p {
+        font-size: 13px !important;
+      }
+
+      .order-summary {
+        font-size: 16px !important;
+        padding: 12px 15px !important;
+      }
+
+      /* Контакты */
+      .contacts-block {
+        padding: 20px !important;
+      }
+
+      .contacts-block h3 {
+        font-size: 18px !important;
+      }
+
+      .contacts-block .desc {
+        font-size: 14px !important;
+      }
+
       .contacts-grid {
-        flex-direction: column;
-        align-items: stretch;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+      }
+
+      .contact-btn {
+        width: 100% !important;
+        min-width: auto !important;
+        padding: 12px 20px !important;
+        font-size: 16px !important;
+        justify-content: center !important;
+      }
+
+      .contact-btn i {
+        font-size: 18px !important;
+      }
+
+      .contacts-block p {
+        font-size: 13px !important;
+      }
+
+      /* Подвал */
+      footer {
+        padding: 15px 20px !important;
+        font-size: 13px !important;
+      }
+    }
+
+    /* --- Очень маленькие экраны (до 400px) --- */
+    @media (max-width: 400px) {
+      .header h1 {
+        font-size: 18px !important;
+      }
+
+      .checkout-card h2 {
+        font-size: 20px !important;
+      }
+
+      .contact-btn {
+        font-size: 14px !important;
+        padding: 10px 16px !important;
+      }
+
+      .cart-item .info h4 {
+        font-size: 13px !important;
       }
     }
   </style>

@@ -121,7 +121,6 @@
             transition-delay: 0.7s;
         }
 
-
         .side-menu nav a:hover {
             opacity: 0.7;
         }
@@ -384,6 +383,160 @@
 
         footer p {
             margin: 5px 0;
+        }
+
+        /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+
+        /* --- Телефоны (до 600px) --- */
+        @media (max-width: 600px) {
+            body {
+                font-size: 14px;
+            }
+
+            /* Меню */
+            .menu-btn {
+                font-size: 24px !important;
+                top: 12px !important;
+                left: 12px !important;
+                color: white !important;
+            }
+
+            /* Корзина */
+            .cart-icon {
+                font-size: 24px !important;
+                top: 12px !important;
+                right: 12px !important;
+                color: white !important;
+            }
+
+            .cart-count {
+                font-size: 10px !important;
+                padding: 1px 5px !important;
+                top: -6px !important;
+                right: -8px !important;
+            }
+
+            /* Боковое меню */
+            .side-menu {
+                width: 280px !important;
+                left: -280px !important;
+                padding: 40px 20px !important;
+            }
+
+            .side-menu.open {
+                left: 0 !important;
+            }
+
+            .side-menu nav a {
+                font-size: 18px !important;
+                margin: 15px 0 !important;
+            }
+
+            .side-menu .socials a {
+                font-size: 24px !important;
+            }
+
+            .side-menu .close-btn {
+                font-size: 22px !important;
+                top: 15px !important;
+                right: 15px !important;
+            }
+
+            /* Баннер */
+            .banner {
+                height: 200px !important;
+                min-height: 200px !important;
+            }
+
+            .banner-content h1 {
+                font-size: 28px !important;
+            }
+
+            .banner-content p {
+                font-size: 14px !important;
+            }
+
+            /* Убираем анимацию на телефоне */
+            .banner-content {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            /* Галерея */
+            .gallery-container {
+                margin: 20px auto !important;
+                padding: 0 15px !important;
+            }
+
+            .gallery-title {
+                font-size: 24px !important;
+                margin-bottom: 20px !important;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 12px !important;
+            }
+
+            .gallery-item {
+                border-radius: 8px !important;
+            }
+
+            .gallery-item .photo-number {
+                font-size: 10px !important;
+                padding: 2px 8px !important;
+                bottom: 6px !important;
+                left: 6px !important;
+            }
+
+            /* Корзина (сайдбар) */
+            .cart-sidebar {
+                width: 300px !important;
+                right: -300px !important;
+                padding: 15px !important;
+            }
+
+            .cart-sidebar.open {
+                right: 0 !important;
+            }
+
+            .cart-sidebar h3 {
+                font-size: 20px !important;
+            }
+
+            .cart-sidebar .close-cart {
+                font-size: 20px !important;
+                top: 10px !important;
+                right: 12px !important;
+            }
+
+            .cart-sidebar .checkout-btn {
+                font-size: 16px !important;
+                padding: 12px !important;
+            }
+
+            /* Подвал */
+            footer {
+                padding: 20px 15px !important;
+                font-size: 14px !important;
+            }
+        }
+
+        /* --- Очень маленькие экраны (до 400px) --- */
+        @media (max-width: 400px) {
+            .banner-content h1 {
+                font-size: 22px !important;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 10px !important;
+            }
+
+            .gallery-title {
+                font-size: 20px !important;
+            }
         }
     </style>
 </head>
@@ -728,73 +881,72 @@
                 <span class="photo-number">#54</span>
             </div>
 
-
         </div>
+    </div>
 
-        <footer>
-            <p><strong>Контакты:</strong></p>
-            <p>📍 Приморский край, Надеждинский район, п.Соловей Ключ, ул. Полярная 26</p>
-            <p>📞 8 (914) 666-55-33, 8 (914) 666-55-22 , 8 (914) 690-91-27</p>
-            <p>✉️ sereginOA@yandex.ru</p>
-            <p>© 2025 ТвоёВремя. Все права защищены.</p>
-        </footer>
+    <footer>
+        <p><strong>Контакты:</strong></p>
+        <p>📍 Приморский край, Надеждинский район, п.Соловей Ключ, ул. Полярная 26</p>
+        <p>📞 8 (914) 666-55-33, 8 (914) 666-55-22 , 8 (914) 690-91-27</p>
+        <p>✉️ sereginOA@yandex.ru</p>
+        <p>© 2025 ТвоёВремя. Все права защищены.</p>
+    </footer>
 
+    <script>
+        // ===== КОРЗИНА =====
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-        <script>
-            // ===== КОРЗИНА =====
-            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('open');
+            renderCart();
+        }
 
-            function toggleCart() {
-                document.getElementById('cartSidebar').classList.toggle('open');
-                renderCart();
+        function updateCartCount() {
+            let count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById("cartCount").textContent = count;
+        }
+
+        function addToCart(name, price, img) {
+            let existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, img, qty: 1 });
+            }
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById("cartItems");
+            const cartTotal = document.getElementById("cartTotal");
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = "Корзина пока пуста 🙂";
+                cartTotal.textContent = "";
+                return;
             }
 
-            function updateCartCount() {
-                let count = cart.reduce((sum, item) => sum + item.qty, 0);
-                document.getElementById("cartCount").textContent = count;
-            }
+            cartItems.innerHTML = "";
+            let total = 0;
 
-            function addToCart(name, price, img) {
-                let existing = cart.find(item => item.name === name);
-                if (existing) {
-                    existing.qty += 1;
-                } else {
-                    cart.push({ name, price, img, qty: 1 });
-                }
-                localStorage.setItem("cart", JSON.stringify(cart));
-                updateCartCount();
-                renderCart();
-            }
+            cart.forEach(item => {
+                let itemTotal = item.price * item.qty;
+                total += itemTotal;
 
-            function removeFromCart(name) {
-                cart = cart.filter(item => item.name !== name);
-                localStorage.setItem("cart", JSON.stringify(cart));
-                updateCartCount();
-                renderCart();
-            }
-
-            function renderCart() {
-                const cartItems = document.getElementById("cartItems");
-                const cartTotal = document.getElementById("cartTotal");
-
-                if (cart.length === 0) {
-                    cartItems.innerHTML = "Корзина пока пуста 🙂";
-                    cartTotal.textContent = "";
-                    return;
-                }
-
-                cartItems.innerHTML = "";
-                let total = 0;
-
-                cart.forEach(item => {
-                    let itemTotal = item.price * item.qty;
-                    total += itemTotal;
-
-                    const div = document.createElement("div");
-                    div.style.display = "flex";
-                    div.style.alignItems = "center";
-                    div.style.marginBottom = "12px";
-                    div.innerHTML = `
+                const div = document.createElement("div");
+                div.style.display = "flex";
+                div.style.alignItems = "center";
+                div.style.marginBottom = "12px";
+                div.innerHTML = `
                     <img src="${item.img}" alt="${item.name}" style="width:50px;height:50px;object-fit:cover;border-radius:4px;margin-right:10px;">
                     <div style="flex:1">
                         <p style="margin:0;font-weight:bold;">${item.name}</p>
@@ -802,24 +954,24 @@
                     </div>
                     <button class="remove-btn" onclick="removeFromCart('${item.name}')">Удалить</button>
                 `;
-                    cartItems.appendChild(div);
-                });
+                cartItems.appendChild(div);
+            });
 
-                cartTotal.textContent = `Итого: ${total.toLocaleString()} ₽`;
-            }
+            cartTotal.textContent = `Итого: ${total.toLocaleString()} ₽`;
+        }
 
-            function goCheckout() {
-                window.location.href = "checkout.html";
-            }
+        function goCheckout() {
+            window.location.href = "checkout.html";
+        }
 
-            // ===== ОТКРЫТИЕ/ЗАКРЫТИЕ МЕНЮ =====
-            function toggleMenu() {
-                document.getElementById('sideMenu').classList.toggle('open');
-            }
+        // ===== ОТКРЫТИЕ/ЗАКРЫТИЕ МЕНЮ =====
+        function toggleMenu() {
+            document.getElementById('sideMenu').classList.toggle('open');
+        }
 
-            // ===== ПРИ ЗАГРУЗКЕ =====
-            updateCartCount();
-        </script>
+        // ===== ПРИ ЗАГРУЗКЕ =====
+        updateCartCount();
+    </script>
 
 </body>
 

@@ -640,6 +640,300 @@
     footer p {
       margin: 5px 0;
     }
+
+    /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+
+    /* --- Телефоны (до 600px) --- */
+    @media (max-width: 600px) {
+      body {
+        font-size: 14px;
+      }
+
+      /* Шапка */
+      header {
+        font-size: 24px !important;
+        top: 10px !important;
+        padding: 0 10px;
+        text-align: center;
+        width: 100%;
+        left: 0 !important;
+        transform: none !important;
+      }
+
+      /* Кнопка меню */
+      .menu-btn {
+        font-size: 26px !important;
+        top: 12px !important;
+        left: 12px !important;
+        color: #fff !important;
+      }
+
+      /* Корзина */
+      .cart-icon {
+        font-size: 24px !important;
+        top: 12px !important;
+        right: 12px !important;
+        color: #fff !important;
+      }
+
+      .cart-count {
+        font-size: 10px !important;
+        padding: 1px 5px !important;
+        top: -6px !important;
+        right: -8px !important;
+      }
+
+      /* Баннер */
+      .banner {
+        height: 60vh !important;
+        min-height: 400px !important;
+      }
+
+      .banner-content h2 {
+        font-size: 28px !important;
+        margin-bottom: 10px !important;
+      }
+
+      .banner-content p {
+        font-size: 16px !important;
+        margin-bottom: 20px !important;
+      }
+
+      .banner-content .btn {
+        padding: 12px 24px !important;
+        font-size: 14px !important;
+      }
+
+      /* Убираем анимацию на телефоне */
+      .banner-content {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .banner::before {
+        filter: blur(6px) brightness(0.85) !important;
+      }
+
+      /* Карусель */
+      .carousel {
+        max-width: 100% !important;
+        margin: 20px auto 0 !important;
+      }
+
+      .carousel-item {
+        min-width: 260px !important;
+        margin: 0 8px !important;
+      }
+
+      .carousel-item img {
+        height: 200px !important;
+      }
+
+      .carousel-item h3 {
+        font-size: 15px !important;
+        padding: 10px !important;
+      }
+
+      .carousel-btn {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 14px !important;
+      }
+
+      .carousel-btn.prev {
+        left: 5px !important;
+      }
+
+      .carousel-btn.next {
+        right: 5px !important;
+      }
+
+      /* Каталог */
+      .catalog {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        padding: 20px !important;
+      }
+
+      .product {
+        height: auto !important;
+        min-height: 360px !important;
+        max-height: none !important;
+        padding: 15px !important;
+      }
+
+      .product .image-wrapper {
+        height: 220px !important;
+        min-height: 220px !important;
+        max-height: 220px !important;
+      }
+
+      .product h3 {
+        font-size: 16px !important;
+        height: auto !important;
+        min-height: 36px !important;
+        max-height: none !important;
+      }
+
+      .product .price {
+        font-size: 16px !important;
+        height: auto !important;
+        min-height: 24px !important;
+        max-height: none !important;
+      }
+
+      /* Фильтры */
+      .filters {
+        gap: 10px !important;
+        padding: 15px !important;
+      }
+
+      .filter-btn {
+        padding: 8px 14px !important;
+        font-size: 13px !important;
+      }
+
+      /* Корзина (сайдбар) */
+      .cart-sidebar {
+        width: 300px !important;
+        right: -300px !important;
+        padding: 15px !important;
+      }
+
+      .cart-sidebar.open {
+        right: 0 !important;
+      }
+
+      .cart-sidebar h3 {
+        font-size: 20px !important;
+      }
+
+      .cart-sidebar .close-cart {
+        font-size: 20px !important;
+        top: 10px !important;
+        right: 12px !important;
+      }
+
+      .cart-sidebar .checkout-btn {
+        font-size: 16px !important;
+        padding: 12px !important;
+      }
+
+      /* Модальное окно */
+      .modal-content {
+        flex-direction: column !important;
+        padding: 20px !important;
+        max-width: 100% !important;
+        width: 95% !important;
+        margin: 10px !important;
+        max-height: 95vh !important;
+      }
+
+      .modal-image {
+        padding-right: 0 !important;
+        min-width: auto !important;
+        width: 100% !important;
+      }
+
+      .modal-main-img {
+        height: 250px !important;
+      }
+
+      .modal-thumbnails img {
+        width: 55px !important;
+        height: 55px !important;
+      }
+
+      .modal-info {
+        min-width: auto !important;
+        width: 100% !important;
+        padding-top: 15px !important;
+      }
+
+      .modal-info h2 {
+        font-size: 22px !important;
+      }
+
+      .modal-info .modal-price {
+        font-size: 20px !important;
+      }
+
+      .modal-info .modal-description {
+        font-size: 14px !important;
+      }
+
+      .modal-info .modal-specs li {
+        font-size: 13px !important;
+        padding: 6px 0 !important;
+      }
+
+      .modal-add-btn {
+        font-size: 16px !important;
+        padding: 12px !important;
+      }
+
+      /* Подвал */
+      footer {
+        padding: 20px 15px !important;
+        font-size: 14px !important;
+      }
+
+      /* Боковое меню */
+      .side-menu {
+        width: 280px !important;
+        left: -280px !important;
+        padding: 40px 20px !important;
+      }
+
+      .side-menu.open {
+        left: 0 !important;
+      }
+
+      .side-menu nav a {
+        font-size: 18px !important;
+        margin: 15px 0 !important;
+      }
+
+      .side-menu .socials a {
+        font-size: 24px !important;
+      }
+
+      .side-menu .close-btn {
+        font-size: 22px !important;
+        top: 15px !important;
+        right: 15px !important;
+      }
+    }
+
+    /* --- Планшеты (601-900px) --- */
+    @media (min-width: 601px) and (max-width: 900px) {
+      .catalog {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 20px !important;
+        padding: 30px !important;
+      }
+
+      .product {
+        height: 430px !important;
+        min-height: 430px !important;
+        max-height: 430px !important;
+      }
+
+      .product .image-wrapper {
+        height: 280px !important;
+        min-height: 280px !important;
+        max-height: 280px !important;
+      }
+
+      .banner-content h2 {
+        font-size: 36px !important;
+      }
+
+      .banner-content p {
+        font-size: 18px !important;
+      }
+    }
   </style>
 </head>
 
