@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Фотогалерея — Всё для ...</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --black: #000;
+            --white: #fff;
+            --gray: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(145deg, #e8e0d5 0%, #f5f0eb 50%, #dfd8d0 100%);
+            color: var(--black);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ===== КНОПКА ОТКРЫТИЯ МЕНЮ ===== */
+        .menu-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== БОКОВОЕ МЕНЮ ===== */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 300px;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 60px 30px;
+            transition: left 0.4s ease;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .side-menu.open {
+            left: 0;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 26px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .side-menu nav a {
+            display: block;
+            font-size: 22px;
+            margin: 20px 0;
+            text-decoration: none;
+            color: white;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.4s ease;
+        }
+
+        .side-menu.open nav a {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .side-menu nav a:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .side-menu nav a:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .side-menu nav a:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        .side-menu nav a:nth-child(4) {
+            transition-delay: 0.4s;
+        }
+
+        .side-menu nav a:nth-child(5) {
+            transition-delay: 0.5s;
+        }
+
+        .side-menu nav a:nth-child(6) {
+            transition-delay: 0.6s;
+        }
+
+        .side-menu nav a:nth-child(7) {
+            transition-delay: 0.7s;
+        }
+
+
+        .side-menu nav a:hover {
+            opacity: 0.7;
+        }
+
+        /* ===== СОЦСЕТИ ===== */
+        .socials {
+            display: flex;
+            gap: 25px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease 0.5s;
+        }
+
+        .side-menu.open .socials {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .socials a {
+            font-size: 28px;
+            transition: transform 0.3s ease;
+            animation: glow 2.5s infinite ease-in-out;
+        }
+
+        .socials a:hover {
+            transform: scale(1.2);
+        }
+
+        .socials a:nth-child(1) {
+            color: #4c75a3;
+            text-shadow: 0 0 8px rgba(76, 117, 163, 0.8);
+        }
+
+        .socials a:nth-child(2) {
+            color: #0088cc;
+            text-shadow: 0 0 8px rgba(0, 136, 204, 0.8);
+        }
+
+        .socials a:nth-child(3) {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(253, 89, 73, 0.6);
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+                filter: brightness(1.3);
+            }
+        }
+
+        /* ===== БАННЕР ===== */
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: url('Баннер.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+            z-index: 1;
+        }
+
+        .banner-content {
+            position: relative;
+            color: white;
+            text-align: center;
+            z-index: 2;
+            animation: slideUp 1.2s ease forwards;
+        }
+
+        .banner-content h1 {
+            font-size: 46px;
+            margin-bottom: 10px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== КОРЗИНА ===== */
+        .cart-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 20;
+            color: white;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: red;
+            color: #fff;
+            font-size: 12px;
+            border-radius: 50%;
+            padding: 2px 6px;
+        }
+
+        /* ===== ВЫДВИЖНАЯ КОРЗИНА ===== */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background: #fff;
+            box-shadow: -4px 0 10px rgba(0, 0, 0, 0.2);
+            transition: right 0.3s ease;
+            z-index: 300;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-sidebar h3 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .close-cart {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        #cartItems {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .cart-total {
+            font-weight: bold;
+            font-size: 18px;
+            margin: 15px 0;
+            text-align: right;
+        }
+
+        .checkout-btn {
+            background: var(--black);
+            color: var(--white);
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .checkout-btn:hover {
+            background: #333;
+        }
+
+        .remove-btn {
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        /* ===== ГАЛЕРЕЯ ===== */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: var(--black);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            aspect-ratio: 1 / 1;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item .photo-number {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* ===== ПОДВАЛ ===== */
+        footer {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            text-align: center;
+            padding: 30px;
+            font-size: 16px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== КНОПКА ОТКРЫТИЯ ===== -->
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <!-- ===== БОКОВОЕ МЕНЮ ===== -->
+    <div class="side-menu" id="sideMenu">
+        <span class="close-btn" onclick="toggleMenu()">✖</span>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="gallery.html">Фотогалерея</a>
+            <a href="checkout.html">Оформление заказа</a>
+            <a href="delivery.html">Доставка</a>
+            <a href="payment.html">Оплата</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+        <div class="socials">
+            <a href="#"><i class="fa-brands fa-vk"></i></a>
+            <a href="#"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <!-- ===== ВЫДВИЖНАЯ КОРЗИНА ===== -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <span class="close-cart" onclick="toggleCart()">✖</span>
+        <h3>Ваша корзина</h3>
+        <div id="cartItems">Корзина пока пуста 🙂</div>
+        <div class="cart-total" id="cartTotal"></div>
+        <button class="checkout-btn" onclick="goCheckout()">Оформить заказ</button>
+    </div>
+
+    <!-- ===== БАННЕР ===== -->
+    <section class="banner">
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒<span id="cartCount" class="cart-count">0</span>
+        </div>
+        <div class="banner-content">
+            <h1>Фотогалерея</h1>
+            <p>Наши ёлки и карпы кои вдохновляют</p>
+        </div>
+    </section>
+
+    <!-- ===== ГАЛЕРЕЯ ===== -->
+    <div class="gallery-container">
+        <h2 class="gallery-title">📸 Наша фотогалерея</h2>
+
+        <div class="gallery-grid" id="galleryGrid">
+
+            <!-- ФОТО 1 -->
+            <div class="gallery-item">
+                <img src="gallery/photo1.jpg" alt="Фото 1">
+                <span class="photo-number">#1</span>
+            </div>
+
+            <!-- ФОТО 2 -->
+            <div class="gallery-item">
+                <img src="gallery/photo2.jpg" alt="Фото 2">
+                <span class="photo-number">#2</span>
+            </div>
+
+            <!-- ФОТО 3 -->
+            <div class="gallery-item">
+                <img src="gallery/photo3.jpg" alt="Фото 3">
+                <span class="photo-number">#3</span>
+            </div>
+
+            <!-- ФОТО 4 -->
+            <div class="gallery-item">
+                <img src="gallery/photo4.jpg" alt="Фото 4">
+                <span class="photo-number">#4</span>
+            </div>
+
+            <!-- ФОТО 5 -->
+            <div class="gallery-item">
+                <img src="gallery/photo5.jpg" alt="Фото 5">
+                <span class="photo-number">#5</span>
+            </div>
+
+            <!-- ФОТО 6 -->
+            <div class="gallery-item">
+                <img src="gallery/photo6.jpg" alt="Фото 6">
+                <span class="photo-number">#6</span>
+            </div>
+
+            <!-- ФОТО 7 -->
+            <div class="gallery-item">
+                <img src="gallery/photo7.jpg" alt="Фото 7">
+                <span class="photo-number">#7</span>
+            </div>
+
+            <!-- ФОТО 8 -->
+            <div class="gallery-item">
+                <img src="gallery/photo8.jpg" alt="Фото 8">
+                <span class="photo-number">#8</span>
+            </div>
+
+            <!-- ФОТО 9 -->
+            <div class="gallery-item">
+                <img src="gallery/photo9.jpg" alt="Фото 9">
+                <span class="photo-number">#9</span>
+            </div>
+
+            <!-- ФОТО 10 -->
+            <div class="gallery-item">
+                <img src="gallery/photo10.jpg" alt="Фото 10">
+                <span class="photo-number">#10</span>
+            </div>
+
+            <!-- ФОТО 11 -->
+            <div class="gallery-item">
+                <img src="gallery/photo11.jpg" alt="Фото 11">
+                <span class="photo-number">#11</span>
+            </div>
+
+            <!-- ФОТО 12 -->
+            <div class="gallery-item">
+                <img src="gallery/photo12.jpg" alt="Фото 12">
+                <span class="photo-number">#12</span>
+            </div>
+
+            <!-- ФОТО 13 -->
+            <div class="gallery-item">
+                <img src="gallery/photo13.jpg" alt="Фото 13">
+                <span class="photo-number">#13</span>
+            </div>
+
+            <!-- ФОТО 14 -->
+            <div class="gallery-item">
+                <img src="gallery/photo14.jpg" alt="Фото 14">
+                <span class="photo-number">#14</span>
+            </div>
+
+            <!-- ФОТО 15 -->
+            <div class="gallery-item">
+                <img src="gallery/photo15.jpg" alt="Фото 15">
+                <span class="photo-number">#15</span>
+            </div>
+
+            <!-- ФОТО 16 -->
+            <div class="gallery-item">
+                <img src="gallery/photo16.jpg" alt="Фото 16">
+                <span class="photo-number">#16</span>
+            </div>
+
+            <!-- ФОТО 17 -->
+            <div class="gallery-item">
+                <img src="gallery/photo17.jpg" alt="Фото 17">
+                <span class="photo-number">#17</span>
+            </div>
+
+            <!-- ФОТО 18 -->
+            <div class="gallery-item">
+                <img src="gallery/photo18.jpg" alt="Фото 18">
+                <span class="photo-number">#18</span>
+            </div>
+
+            <!-- ФОТО 19 -->
+            <div class="gallery-item">
+                <img src="gallery/photo19.jpg" alt="Фото 19">
+                <span class="photo-number">#19</span>
+            </div>
+
+            <!-- ФОТО 20 -->
+            <div class="gallery-item">
+                <img src="gallery/photo20.jpg" alt="Фото 20">
+                <span class="photo-number">#20</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo21.jpg" alt="Фото 21">
+                <span class="photo-number">#21</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo22.jpg" alt="Фото 21">
+                <span class="photo-number">#22</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo23.jpg" alt="Фото 21">
+                <span class="photo-number">#23</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo24.jpg" alt="Фото 21">
+                <span class="photo-number">#24</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo25.jpg" alt="Фото 21">
+                <span class="photo-number">#25</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo26.jpg" alt="Фото 21">
+                <span class="photo-number">#26</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo27.jpg" alt="Фото 21">
+                <span class="photo-number">#27</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo28.jpg" alt="Фото 21">
+                <span class="photo-number">#28</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo29.jpg" alt="Фото 21">
+                <span class="photo-number">#29</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo30.jpg" alt="Фото 21">
+                <span class="photo-number">#30</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo31.jpg" alt="Фото 21">
+                <span class="photo-number">#31</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo32.jpg" alt="Фото 21">
+                <span class="photo-number">#32</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo33.jpg" alt="Фото 21">
+                <span class="photo-number">#33</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo34.jpg" alt="Фото 21">
+                <span class="photo-number">#34</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo35.jpg" alt="Фото 21">
+                <span class="photo-number">#35</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo36.jpg" alt="Фото 21">
+                <span class="photo-number">#36</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo37.jpg" alt="Фото 21">
+                <span class="photo-number">#37</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo38.jpg" alt="Фото 21">
+                <span class="photo-number">#38</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo39.jpg" alt="Фото 21">
+                <span class="photo-number">#39</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo40.jpg" alt="Фото 21">
+                <span class="photo-number">#40</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo41.jpg" alt="Фото 21">
+                <span class="photo-number">#41</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo42.jpg" alt="Фото 21">
+                <span class="photo-number">#42</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo43.jpg" alt="Фото 21">
+                <span class="photo-number">#43</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo44.jpg" alt="Фото 21">
+                <span class="photo-number">#44</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo45.jpg" alt="Фото 21">
+                <span class="photo-number">#45</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo46.jpg" alt="Фото 21">
+                <span class="photo-number">#46</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo47.jpg" alt="Фото 21">
+                <span class="photo-number">#47</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo48.jpg" alt="Фото 21">
+                <span class="photo-number">#48</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo49.jpg" alt="Фото 21">
+                <span class="photo-number">#49</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo50.jpg" alt="Фото 21">
+                <span class="photo-number">#50</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo51.jpg" alt="Фото 21">
+                <span class="photo-number">#51</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo52.jpg" alt="Фото 21">
+                <span class="photo-number">#52</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo53.jpg" alt="Фото 21">
+                <span class="photo-number">#53</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="gallery/photo54.jpg" alt="Фото 21">
+                <span class="photo-number">#54</span>
+            </div>
+
+
+        </div>
+
+        <footer>
+            <p><strong>Контакты:</strong></p>
+            <p>📍 Приморский край, Надеждинский район, п.Соловей Ключ, ул. Полярная 26</p>
+            <p>📞 8 (914) 666-55-33, 8 (914) 666-55-22 , 8 (914) 690-91-27</p>
+            <p>✉️ sereginOA@yandex.ru</p>
+            <p>© 2025 ТвоёВремя. Все права защищены.</p>
+        </footer>
+
+
+        <script>
+            // ===== КОРЗИНА =====
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            function toggleCart() {
+                document.getElementById('cartSidebar').classList.toggle('open');
+                renderCart();
+            }
+
+            function updateCartCount() {
+                let count = cart.reduce((sum, item) => sum + item.qty, 0);
+                document.getElementById("cartCount").textContent = count;
+            }
+
+            function addToCart(name, price, img) {
+                let existing = cart.find(item => item.name === name);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    cart.push({ name, price, img, qty: 1 });
+                }
+                localStorage.setItem("cart", JSON.stringify(cart));
+                updateCartCount();
+                renderCart();
+            }
+
+            function removeFromCart(name) {
+                cart = cart.filter(item => item.name !== name);
+                localStorage.setItem("cart", JSON.stringify(cart));
+                updateCartCount();
+                renderCart();
+            }
+
+            function renderCart() {
+                const cartItems = document.getElementById("cartItems");
+                const cartTotal = document.getElementById("cartTotal");
+
+                if (cart.length === 0) {
+                    cartItems.innerHTML = "Корзина пока пуста 🙂";
+                    cartTotal.textContent = "";
+                    return;
+                }
+
+                cartItems.innerHTML = "";
+                let total = 0;
+
+                cart.forEach(item => {
+                    let itemTotal = item.price * item.qty;
+                    total += itemTotal;
+
+                    const div = document.createElement("div");
+                    div.style.display = "flex";
+                    div.style.alignItems = "center";
+                    div.style.marginBottom = "12px";
+                    div.innerHTML = `
+                    <img src="${item.img}" alt="${item.name}" style="width:50px;height:50px;object-fit:cover;border-radius:4px;margin-right:10px;">
+                    <div style="flex:1">
+                        <p style="margin:0;font-weight:bold;">${item.name}</p>
+                        <p style="margin:0;">${item.price.toLocaleString()} ₽ × ${item.qty} = ${(item.price * item.qty).toLocaleString()} ₽</p>
+                    </div>
+                    <button class="remove-btn" onclick="removeFromCart('${item.name}')">Удалить</button>
+                `;
+                    cartItems.appendChild(div);
+                });
+
+                cartTotal.textContent = `Итого: ${total.toLocaleString()} ₽`;
+            }
+
+            function goCheckout() {
+                window.location.href = "checkout.html";
+            }
+
+            // ===== ОТКРЫТИЕ/ЗАКРЫТИЕ МЕНЮ =====
+            function toggleMenu() {
+                document.getElementById('sideMenu').classList.toggle('open');
+            }
+
+            // ===== ПРИ ЗАГРУЗКЕ =====
+            updateCartCount();
+        </script>
+
+</body>
+
+</html>
