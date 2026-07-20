@@ -1,4 +1,4 @@
-<!-- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -10,41 +10,78 @@
       --gray: #f5f5f5;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     body {
       font-family: Arial, sans-serif;
       background: var(--gray);
       color: var(--black);
+      min-height: 100vh;
     }
 
-    header {
-      text-align: center;
-      padding: 30px;
-      font-size: 36px;
-      font-weight: bold;
+    /* ===== ШАПКА ===== */
+    .header {
       background: var(--black);
       color: var(--white);
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
     }
 
-    .container {
-      max-width: 700px;
-      margin: 40px auto;
-      background: #fff;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-    }
-
-    h2 {
+    .header h1 {
       font-size: 28px;
-      margin-bottom: 20px;
-      text-align: center;
+      font-weight: bold;
     }
 
-    /* Список товаров */
+    .header a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      padding: 8px 16px;
+      border: 1px solid white;
+      border-radius: 6px;
+      transition: background 0.3s ease;
+    }
+
+    .header a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ===== ОСНОВНОЙ БЛОК ===== */
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .checkout-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .checkout-card h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .checkout-card .subtitle {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    /* ===== КОРЗИНА (товары) ===== */
     .cart-items {
-      margin-bottom: 20px;
+      margin-bottom: 25px;
     }
 
     .cart-item {
@@ -52,9 +89,9 @@
       align-items: center;
       justify-content: space-between;
       background: var(--gray);
-      padding: 12px;
+      padding: 12px 15px;
       border-radius: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .cart-item img {
@@ -65,135 +102,221 @@
       margin-right: 12px;
     }
 
-    .cart-info {
+    .cart-item .info {
       flex: 1;
     }
 
-    .cart-info h4 {
-      margin-bottom: 6px;
+    .cart-item .info h4 {
       font-size: 16px;
+      margin-bottom: 4px;
     }
 
-    .cart-info p {
+    .cart-item .info p {
       font-size: 14px;
       font-weight: bold;
     }
 
-    .remove-btn {
-      background: none;
-      border: none;
-      color: red;
-      font-size: 18px;
-      cursor: pointer;
-      margin-left: 10px;
-    }
-
+    /* ===== ИТОГО ===== */
     .order-summary {
       background: var(--gray);
-      padding: 15px;
+      padding: 15px 20px;
       border-radius: 8px;
-      margin-bottom: 20px;
-      font-size: 16px;
-      font-weight: bold;
-    }
-
-    form label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: bold;
-    }
-
-    form input, form textarea {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 18px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 16px;
-    }
-
-    form textarea { resize: vertical; min-height: 80px; }
-
-    .btn {
-      display: block;
-      width: 100%;
-      background: var(--black);
-      color: var(--white);
-      padding: 14px;
       font-size: 18px;
       font-weight: bold;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      text-transform: uppercase;
-      transition: background 0.3s;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    /* ===== КОНТАКТЫ ДЛЯ СВЯЗИ ===== */
+    .contacts-block {
+      background: #f0f7ff;
+      border: 2px solid #d0e4f7;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
       margin-top: 10px;
     }
 
-    .btn:hover { background: #333; }
+    .contacts-block h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
 
+    .contacts-block .desc {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .contacts-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      min-width: 180px;
+      justify-content: center;
+    }
+
+    .contact-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .contact-btn.phone {
+      background: #2e7d32;
+    }
+
+    .contact-btn.telegram {
+      background: #0088cc;
+    }
+
+    .contact-btn.whatsapp {
+      background: #25D366;
+    }
+
+    .contact-btn.max {
+      background: #ff6b00;
+    }
+
+    .contact-btn i {
+      font-size: 22px;
+    }
+
+    /* ===== ПОДВАЛ ===== */
     footer {
-      margin-top: 40px;
-      text-align: center;
-      padding: 20px;
       background: var(--black);
       color: var(--white);
+      text-align: center;
+      padding: 20px;
       font-size: 14px;
+      margin-top: 40px;
+    }
+
+    footer p {
+      margin: 4px 0;
+    }
+
+    /* ===== АДАПТИВ ===== */
+    @media (max-width: 600px) {
+      .header h1 {
+        font-size: 20px;
+      }
+      .header a {
+        font-size: 14px;
+        padding: 6px 12px;
+      }
+      .checkout-card {
+        padding: 20px;
+      }
+      .cart-item {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .contact-btn {
+        width: 100%;
+        min-width: auto;
+        padding: 12px 20px;
+        font-size: 16px;
+      }
+      .contacts-grid {
+        flex-direction: column;
+        align-items: stretch;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header>Оформление заказа</header>
+  <!-- ===== ШАПКА ===== -->
+  <div class="header">
+    <h1>🌲 Оформление заказа</h1>
+    <a href="catalog.html">← Вернуться в каталог</a>
+  </div>
 
+  <!-- ===== ОСНОВНОЙ БЛОК ===== -->
   <div class="container">
-    <h2>Ваш заказ</h2>
+    <div class="checkout-card">
+      <h2>🛒 Ваш заказ</h2>
+      <p class="subtitle">Проверьте выбранные товары и свяжитесь с нами для оформления</p>
 
-    <!-- Список товаров -->
-    <!-- <div class="cart-items" id="cartItems"></div> -->
+      <!-- Список товаров -->
+      <div class="cart-items" id="cartItems"></div>
 
-    <!-- Блок с итогами
-    <div class="order-summary" id="orderSummary">
-      Ваш заказ: 0 товаров на сумму 0 ₽
+      <!-- Итог -->
+      <div class="order-summary" id="orderSummary">
+        Ваш заказ: 0 товаров на сумму 0 ₽
+      </div>
+
+      <!-- ===== КОНТАКТЫ ДЛЯ СВЯЗИ ===== -->
+      <div class="contacts-block">
+        <h3>📞 Свяжитесь с нами для оформления заказа</h3>
+        <p class="desc">Позвоните или напишите — мы ответим на все вопросы и поможем с заказом</p>
+
+        <div class="contacts-grid">
+          <!-- Телефон -->
+          <a href="tel:+79146665533" class="contact-btn phone">
+            <i class="fas fa-phone"></i> 8 (914) 666-55-33
+          </a>
+          <a href="tel:+79146665522" class="contact-btn phone">
+            <i class="fas fa-phone"></i> 8 (914) 666-55-22
+          </a>
+
+          <!-- Telegram -->
+          <a href="https://t.me/+79146665522" target="_blank" class="contact-btn telegram">
+            <i class="fab fa-telegram"></i> Telegram
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/79146665533" target="_blank" class="contact-btn whatsapp">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+
+          <!-- MAX -->
+          <a href="https://max.ru/staycame" target="_blank" class="contact-btn max">
+            <i class="fas fa-comment"></i> MAX
+          </a>
+        </div>
+
+        <p style="margin-top: 18px; color: #666; font-size: 14px;">
+          ✉️ Или напишите нам на почту: <a href="mailto:sereginOA@yandex.ru" style="color:#000;">sereginOA@yandex.ru</a>
+        </p>
+      </div>
     </div>
+  </div>
 
-    <!-- Форма -->
-    <!-- <form id="checkoutForm" onsubmit="submitOrder(event)">
-      <label for="name">Имя</label>
-      <input type="text" id="name" name="name" required>
-
-      <label for="phone">Телефон</label>
-      <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
-
-      <label for="email">E-mail</label>
-      <input type="email" id="email" name="email" required>
-
-      <label for="address">Адрес доставки</label>
-      <textarea id="address" name="address" required></textarea>
-
-      <label for="comment">Комментарий к заказу</label>
-      <textarea id="comment" name="comment"></textarea>
-
-      <button class="btn" type="submit">Подтвердить заказ</button>
-      <button class="btn" type="button" onclick="goBack()">Вернуться в каталог</button>
-    </form>
-  </div> --> -->
-
-  <!-- <footer>
-    © 2025 ТвоёВремя. Все права защищены.
+  <!-- ===== ПОДВАЛ ===== -->
+  <footer>
+    <p>📍 Приморский край, Надеждинский район, п.Соловей Ключ, ул. Полярная 26</p>
+    <p>📞 8 (914) 666-55-33, 8 (914) 666-55-22</p>
+    <p>© 2025 ТвоёВремя. Все права защищены.</p>
   </footer>
 
   <script>
-    // Загружаем корзину из localStorage
+    // ===== ЗАГРУЖАЕМ КОРЗИНУ ИЗ localStorage =====
     let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
     function renderCart() {
       const cartItems = document.getElementById("cartItems");
       const orderSummary = document.getElementById("orderSummary");
+
       cartItems.innerHTML = "";
 
       if (cart.length === 0) {
-        orderSummary.textContent = "Ваша корзина пуста 😔";
+        cartItems.innerHTML = `<p style="text-align:center;color:#999;padding:20px;">Корзина пуста 😕</p>`;
+        orderSummary.textContent = "Ваша корзина пуста";
         return;
       }
 
@@ -207,60 +330,28 @@
         const div = document.createElement("div");
         div.className = "cart-item";
         div.innerHTML = `
-          <img src="${item.img}" alt="${item.name}"> -->
-          <!-- <div class="cart-info">
-    //         <h4>${item.name}</h4>
-    //         <p>${item.price.toLocaleString()} ₽ × ${item.qty} = ${(item.price * item.qty).toLocaleString()} ₽</p>
-    //       </div>
-    //       <button class="remove-btn" onclick="removeFromCart(${index})">✖</button>
-    //     `;
-    //     cartItems.appendChild(div); -->
-    //   });
+          <img src="${item.img}" alt="${item.name}">
+          <div class="info">
+            <h4>${item.name}</h4>
+            <p>${item.price.toLocaleString()} ₽ × ${item.qty} = ${(item.price * item.qty).toLocaleString()} ₽</p>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart(${index})" style="background:red;color:white;border:none;border-radius:4px;padding:4px 10px;font-size:14px;cursor:pointer;">✕</button>
+        `;
+        cartItems.appendChild(div);
+      });
 
-    //   orderSummary.textContent = `Ваш заказ: ${count} товаров на сумму ${total.toLocaleString()} ₽`;
-    // }
+      orderSummary.textContent = `Ваш заказ: ${count} товаров на сумму ${total.toLocaleString()} ₽`;
+    }
 
-    // function removeFromCart(index) {
-    //   cart.splice(index, 1);
-    //   localStorage.setItem("cart", JSON.stringify(cart));
-    //   renderCart();
-    // }
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
 
-    // function submitOrder(event) {
-    //   event.preventDefault();
-    //   if (cart.length === 0) {
-    //     alert("Корзина пуста!");
-    //     return;
-    //   }
-
-    //   const form = document.getElementById("checkoutForm");
-    //   const data = {
-    //     name: form.name.value,
-    //     phone: form.phone.value,
-    //     email: form.email.value,
-    //     address: form.address.value,
-    //     comment: form.comment.value,
-    //     cart: cart
-    //   };
-
-    //   console.log("Отправка заказа:", data);
-
-    //   alert("Спасибо за заказ! Мы свяжемся с вами для подтверждения.");
-    //   localStorage.removeItem("cart");
-    //   cart = [];
-    //   form.reset();
-    //   renderCart();
-    // }
-
-    // function goBack() {
-    //   window.location.href = "catalog.html";
-    // }
-
-    // Рендер при загрузке
+    // ===== РЕНДЕР ПРИ ЗАГРУЗКЕ =====
     renderCart();
   </script>
 
 </body>
 </html>
-
- -->
